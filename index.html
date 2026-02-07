@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Stencil Paper & Colour Spray</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:linear-gradient(to right,#f857a6,#ff5858);
+}
+.container{
+  max-width:1000px;
+  margin:auto;
+  padding:20px;
+}
+header{
+  background:#000;
+  color:#fff;
+  padding:20px;
+  text-align:center;
+  border-radius:10px;
+}
+.card{
+  background:#fff;
+  margin-top:20px;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 10px 20px rgba(0,0,0,.2);
+}
+.card img{
+  width:100%;
+  border-radius:10px;
+}
+.price{
+  font-size:22px;
+  color:#e60000;
+  font-weight:bold;
+}
+.btn{
+  display:inline-block;
+  padding:12px 20px;
+  margin-top:10px;
+  background:#25D366;
+  color:#fff;
+  text-decoration:none;
+  border-radius:6px;
+  font-weight:bold;
+}
+.mail{
+  background:#007BFF;
+}
+footer{
+  text-align:center;
+  color:#fff;
+  margin-top:20px;
+}
+button.category-btn{
+  padding:10px 15px;
+  margin:5px;
+  border:none;
+  border-radius:5px;
+  background:#007BFF;
+  color:#fff;
+  cursor:pointer;
+}
+button.category-btn:hover{
+  background:#0056b3;
+}
+
+/* Search Box Styles */
+#searchBox{
+  padding:12px;
+  width:100%;
+  margin-bottom:10px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  box-shadow:0 2px 5px rgba(0,0,0,0.2);
+}
+#suggestions{
+  list-style:none;
+  padding-left:0;
+  margin-top:0;
+  border:1px solid #ccc;
+  border-radius:8px;
+  background:#fff;
+  box-shadow:0 4px 8px rgba(0,0,0,0.2);
+  position:absolute;
+  width:100%;
+  z-index:100;
+}
+#suggestions li{
+  padding:8px 12px;
+  cursor:pointer;
+  transition: 0.2s;
+}
+#suggestions li:hover{
+  background:#f0f0f0;
+  color:#333;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+<h1>Stencil Paper & Colour Spray</h1>
+<p>Premium Quality | Best Price</p>
+</header>
+
+<!-- Search Box -->
+<div style="position:relative; max-width:300px;">
+  <input type="text" id="searchBox" placeholder="Search product...">
+  <ul id="suggestions"></ul>
+</div>
+
+<!-- Category Buttons -->
+<div id="categories">
+  <button class="category-btn" onclick="filterCategory('all')">All</button>
+  <button class="category-btn" onclick="filterCategory('stencil')">Stencil Paper</button>
+  <button class="category-btn" onclick="filterCategory('colour')">Colour Spray</button>
+</div>
+
+<!-- Products Container -->
+<div id="productContainer"></div>
+
+<footer>
+<p>© 2026 Stencil Paper Business</p>
+</footer>
+
+</div>
+
+<script>
+// All products array
+let products = [
+  {name:"Micimouse Stencil Paper", price:"৳250 / Pack", colour:"White", category:"stencil", img:"stencil.jpg"},
+  {name:"Micimouse Stencil Paper", price:"৳250", colour:"Mixed Colours", category:"stencil", img:"Micy.jpg"},
+  {name:"Teddy Stencil Paper", price:"৳250", colour:"Mixed Colours", category:"stencil", img:"Teddy.jpg"},
+  {name:"Duck Stencil Paper", price:"৳250", colour:"Mixed Colours", category:"stencil", img:"duck.jpg"},
+  {name:"Bird Stencil Paper", price:"৳250", colour:"Mixed Colours", category:"stencil", img:"Bird.jpg"},
+  {name:"Baby Elephant Stencil Paper", price:"৳300", colour:"Mixed Colours", category:"stencil", img:"Baby Elephant.jpg"},
+  {name:"Baby Elephant Stencil Paper", price:"৳300", colour:"Mixed Colours", category:"stencil", img:"Baby E.jpg"},
+  {name:"Spider Man Stencil Paper", price:"৳300", colour:"Black & white", category:"stencil", img:"spiderman.jpg"},
+  {name:"Barbie Stencil Paper", price:"৳450", colour:"Mixed colour", category:"stencil", img:"Barbie.jpg"},
+  {name:"Baby Barbie Stencil Paper", price:"৳650", colour:"Mixed Colours", category:"stencil", img:"Baby.jpg"},
+  {name:"Barbie Tangled Stencil Paper", price:"৳500", colour:"Mixed Colours", category:"stencil", img:"Tangled.jpg"},
+  {name:"Jerry Stencil Paper", price:"৳350", colour:"Mixed Colours", category:"stencil", img:"Jerry.jpg"},
+  {name:"Tom and jerry Stencil Paper", price:"৳850", colour:"Mixed Colours", category:"stencil", img:"Tom and jerry.jpg"},
+  {name:"Pokemon Stencil Paper", price:"৳850", colour:"Mixed Colours", category:"stencil", img:"Pokemon.jpg"},
+  {name:"Barbie Magical Disney", price:"৳550", colour:"Mixed Colours", category:"stencil", img:"Magical Disney.jpg"},
+  {name:"Red Colour Spray", price:"৳150", colour:"Red", category:"colour", img:"red_spray.jpg"},
+  {name:"Blue Colour Spray", price:"৳150", colour:"Blue", category:"colour", img:"blue_spray.jpg"}
+];
+
+// Auto-generate product cards
+let container = document.getElementById("productContainer");
+products.forEach(prod => {
+  let card = document.createElement("div");
+  card.className = "card";
+  card.setAttribute("data-category", prod.category);
+  card.innerHTML = `
+    <h2>${prod.name}</h2>
+    <img src="${prod.img}" alt="${prod.name}">
+    <p>${prod.name} – tattoo & art work.</p>
+    <p><strong>Colour:</strong> ${prod.colour}</p>
+    <p class="price">Price: ${prod.price}</p>
+    <a class="btn" href="https://wa.me/8801892400483">Order on WhatsApp</a>
+    <a class="btn mail" href="mailto:naibtajfahim10@gmail.com">Email Us</a>
+  `;
+  container.appendChild(card);
+});
+
+// Category Filter
+function filterCategory(cat) {
+  let cards = document.getElementsByClassName('card');
+  for(let i=0;i<cards.length;i++){
+    if(cat==='all' || cards[i].getAttribute('data-category')===cat){
+      cards[i].style.display='';
+    } else {
+      cards[i].style.display='none';
+    }
+  }
+}
+
+// Search Autocomplete
+let searchBox = document.getElementById("searchBox");
+let sugg = document.getElementById("suggestions");
+
+searchBox.addEventListener("input", function(){
+  let input = this.value.toLowerCase();
+  sugg.innerHTML = "";
+  if(input==="") return;
+
+  products.forEach(function(item){
+    if(item.name.toLowerCase().includes(input)){
+      let li = document.createElement("li");
+      li.textContent = item.name;
+      li.onclick = function(){
+        searchBox.value = item.name;
+        sugg.innerHTML = "";
+      }
+      li.onmouseover = function(){ li.style.background="#f0f0f0"; li.style.fontWeight="bold"; }
+      li.onmouseout = function(){ li.style.background="#fff"; li.style.fontWeight="normal"; }
+      sugg.appendChild(li);
+    }
+  });
+});
+</script>
+<div class="card" id="contact">
+  <h2>Contact Us</h2>
+
+  <a href="https://wa.me/8801917126564" target="_blank" class="btn">
+    💬 Chat on WhatsApp
+  </a>
+
+  <br><br>
+
+  <a href="mailto:naibtajfahim10@gmail.com" class="btn mail">
+    📧 Send Email
+    
+  </a>
+</div>
+  
+</body>
+</html>
+
+  
+  /script>
+<div class="card" id="Payment">
+  <h2>Payment</h2>
+
+  <style>
+.payment-box{
+  margin-top:15px;
+}
+.bkash{
+  background:#e2136e; /* bKash Pink */
+  color:#fff;
+  padding:12px;
+  border-radius:8px;
+  margin-bottom:10px;
+  font-weight:bold;
+}
+.nagad{
+  background:#f7931e; /* Nagad Orange */
+  color:#fff;
+  padding:12px;
+  border-radius:8px;
+  font-weight:bold;
+}
+.copy-btn{
+  background:#000;
+  color:#fff;
+  border:none;
+  padding:6px 10px;
+  border-radius:5px;
+  margin-left:10px;
+  cursor:pointer;
+}
+</style>
+
+<div class="payment-box">
+  <div class="bkash">
+    📱 bKash: <span id="bkash">01917-126564</span>
+    <button class="copy-btn" onclick="copyText('bkash')">Copy</button>
+  </div>
+
+  <div class="nagad">
+    📱 Nagad: <span id="nagad">01917-126564</span>
+    <button class="copy-btn" onclick="copyText('nagad')">Copy</button>
+  </div>
+
+  <p style="margin-top:10px;color:#444;font-size:14px;">
+    ✔ Send Money only <br>
+    ✔ Payment reference এ Product Name লিখুন
+  </p>
+</div>
+
+<script>
+function copyText(id){
+  let text = document.getElementById(id).innerText;
+  navigator.clipboard.writeText(text);
+  alert("Number copied: " + text);
+}
+</script>
+    
+  </a>
+</div>
+  
+</body>
+</html>
